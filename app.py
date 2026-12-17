@@ -170,7 +170,6 @@ with left:
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
         "Ik zoek een deken",
-        "100 gram",
         "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
