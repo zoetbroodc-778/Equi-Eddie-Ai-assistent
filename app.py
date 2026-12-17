@@ -200,34 +200,54 @@ if st.session_state.last_query:
     st.divider()
     st.subheader("Bijpassende voorbeeldproducten")
     st.caption("De rangschikking is gebaseerd op overeenkomende productkenmerken. Bij rijbroeken kun je kiezen voor kniegrip, fullgrip of geen grip. Dit is een demonstratiecatalogus, geen volledige live productfeed.")
-    cols = st.columns(2)
-    for i, (score, product, reasons) in enumerate(ranked[:6]):
-        with cols[i % 2]:
-            with st.container(border=True):
-                st.markdown(f"**{i+1}. {product['name']}**")
-                st.write(product["description"])
-                if product["type"] in ["rijbroek", "lange jas"]:
-                    apparel_tags = [product.get("brand", ""), product.get("color", "")]
-                    if product.get("grip"):
-                        apparel_tags.append(product["grip"])
-                    if product.get("fit"):
-                        apparel_tags.append(product["fit"])
-                    st.caption(" · ".join(x for x in apparel_tags if x))
-                    for detail in product.get("details", []):
-                        st.markdown(f"- {detail}")
-                else:
-                    tags = [f"{product['weight']} gram", product["type"], "waterdicht" if product["waterproof"] else "niet waterdicht", "met hals" if product["neck"] else "zonder hals"]
-                    st.caption(" · ".join(tags))
-                if product.get("price") is not None:
+
+    budget_col, uplift_col = st.columns([1, 1])
+    with budget_col:
+        budget = st.number_input("Wat is je maximale budget? (€)", min_value=0.0, value=100.0, step=10.0, key="customer_budget")
+    with uplift_col:
+        uplift = st.selectbox("Toon ook opties boven je budget", [20, 25], format_func=lambda x: f"{x}% hoger", key="budget_uplift")
+
+    priced = [(score, product, reasons) for score, product, reasons in ranked if product.get("price") is not None]
+    within_budget = [(score, product, reasons) for score, product, reasons in priced if product["price"] <= budget]
+    upper_limit = budget * (1 + uplift / 100)
+    just_above = [(score, product, reasons) for score, product, reasons in priced if budget < product["price"] <= upper_limit]
+
+    def show_product_cards(items, section_key):
+        if not items:
+            st.info("Ik heb in deze demo geen producten met een bekende prijs in deze prijsklasse gevonden.")
+            return
+        cols = st.columns(2)
+        for i, (score, product, reasons) in enumerate(items[:6]):
+            with cols[i % 2]:
+                with st.container(border=True):
+                    st.markdown(f"**{product['name']}**")
+                    st.write(product["description"])
+                    if product["type"] in ["rijbroek", "lange jas"]:
+                        apparel_tags = [product.get("brand", ""), product.get("color", "")]
+                        if product.get("grip"):
+                            apparel_tags.append(product["grip"])
+                        if product.get("fit"):
+                            apparel_tags.append(product["fit"])
+                        st.caption(" · ".join(x for x in apparel_tags if x))
+                        for detail in product.get("details", []):
+                            st.markdown(f"- {detail}")
+                    else:
+                        tags = [f"{product['weight']} gram", product["type"], "waterdicht" if product["waterproof"] else "niet waterdicht", "met hals" if product["neck"] else "zonder hals"]
+                        st.caption(" · ".join(tags))
                     st.write(f"€ {product['price']:.2f}")
-                else:
-                    st.caption("Prijs bekijken op de productpagina")
-                if product.get("url"):
-                    st.link_button("Bekijk product bij Equidrôme", product["url"], use_container_width=True)
-                if reasons:
-                    st.caption("Waarom getoond: " + ", ".join(reasons))
-                else:
-                    st.caption("Minder sterke overeenkomst met de zoekopdracht.")
+                    if product.get("url"):
+                        st.link_button("Bekijk product bij Equidrôme", product["url"], use_container_width=True)
+                    if reasons:
+                        st.caption("Waarom getoond: " + ", ".join(reasons))
+
+    st.markdown(f"### Binnen jouw budget · tot € {budget:.2f}")
+    show_product_cards(within_budget, "within")
+    st.markdown(f"### Misschien is dit ook interessant voor je? ✨ · tot € {upper_limit:.2f}")
+    st.write(f"Ik heb ook opties gevonden die maximaal {uplift}% boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
+    show_product_cards(just_above, "above")
+    unknown_prices = [p for p in PRODUCTS if p.get("price") is None and (not criteria.get("type") or p.get("type") == criteria.get("type"))]
+    if unknown_prices:
+        st.caption("Een aantal passende voorbeeldproducten heeft geen ingevoerde prijs en is daarom niet meegenomen in de budgetfilter.")
 
 st.divider()
 with st.expander("Wat gebeurt er achter de schermen?"):
