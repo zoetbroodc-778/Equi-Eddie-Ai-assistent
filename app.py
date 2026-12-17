@@ -173,7 +173,6 @@ with left:
         "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
-        "Ik zoek een zwarte rijbroek",
         "Ik zoek een donkerblauwe rijbroek",
         "Ik zoek een lange zwarte jas",
         "Ik zoek een deken",
