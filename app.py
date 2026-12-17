@@ -168,14 +168,12 @@ with left:
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
         "Ik zoek een deken",
-        "100 gram",
         "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
         "Ik zoek een zwarte rijbroek",
         "Ik zoek een donkerblauwe rijbroek",
-        "Ik zoek een lange zwarte jas",
-        "Ik zoek een deken",
+        "Ik zoek een lange jas",
     ]
     for example_index, example in enumerate(examples):
         if st.button(example, use_container_width=True, key=f"example_{example_index}"):
