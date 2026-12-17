@@ -186,7 +186,7 @@ with left:
     st.markdown("[Bekijk alle damesrijbroeken en rijleggings op Equidrôme](https://www.equidrome.nl/ruiter/dames-ruiterkleding/dames-rijlegging) · [Bekijk de volledige webshop](https://www.equidrome.nl/ruiter)")
 
 with right:
-    st.title("Slim zoeken, op een natuurlijke manier")
+    st.title("Waar kan ik je mee helpen?")
     st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
     chat_area = st.container(height=330)
     with chat_area:
