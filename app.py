@@ -90,7 +90,7 @@ def recommend(q):
 
 if "messages" not in st.session_state:
     st.session_state.messages = [
-        {"role": "assistant", "content": "Hoi! Ik ben Equi, de digitale winkelhulp van Equidrôme. 🐴 Waar kan ik je mee helpen? Vertel maar wat je zoekt, bijvoorbeeld: ‘Ik zoek een deken van 200 gram die tegen de regen kan.’"}
+        {"role": "assistant", "content": "Hoi! Ik ben Eddie, de digitale winkelhulp van Equidrôme. 🐴 Waar kan ik je mee helpen? Vertel maar wat je zoekt, bijvoorbeeld: ‘Ik zoek een deken van 200 gram die tegen de regen kan.’"}
     ]
 if "last_query" not in st.session_state:
     st.session_state.last_query = ""
@@ -106,7 +106,7 @@ st.markdown("""
 left, right = st.columns([1.25, 2.2], gap="large")
 with left:
     st.markdown('<div class="mascot">', unsafe_allow_html=True)
-    st.markdown("## 🐴 Hoi, ik ben Equi!")
+    st.markdown("## 🐴 Hoi, ik ben Eddie!")
     st.write("Jouw digitale winkelhulp. Vertel wat je nodig hebt; ik help je de juiste richting op.")
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
@@ -130,7 +130,7 @@ with right:
             with st.chat_message(msg["role"], avatar="🐴" if msg["role"] == "assistant" else "🙂"):
                 st.write(msg["content"])
 
-    prompt = st.chat_input("Vertel Equi wat je zoekt…")
+    prompt = st.chat_input("Vertel Eddie wat je zoekt…")
     if "pending_prompt" in st.session_state:
         prompt = st.session_state.pop("pending_prompt")
 
