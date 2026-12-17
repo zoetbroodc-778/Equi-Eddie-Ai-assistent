@@ -30,7 +30,7 @@ PRODUCTS = [
 
 def parse_query(q):
     s = q.lower()
-    result = {"weight": None, "waterproof": None, "type": None, "neck": None, "seat_grip": None}
+    result = {"weight": None, "waterproof": None, "type": None, "neck": None, "seat_grip": None, "budget": None}
     if any(w in s for w in ["rijbroek", "rijlegging", "broek"]):
         result["type"] = "rijbroek"
         if any(w in s for w in ["fullgrip", "full grip", "hele zitvlak", "volledig zitvlak"]):
@@ -44,6 +44,17 @@ def parse_query(q):
     m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:gram|gr|g)\b", s)
     if m:
         result["weight"] = int(m.group(1))
+    # Herken budgetten in gewone zoektaal, zoals "onder de 100 euro",
+    # "onder €100", "tot 150 euro" of "maximaal 75".
+    budget_patterns = [
+        r"(?:onder|beneden|tot|maximaal|max|hoogstens)\s*(?:de\s*)?(?:€\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:euro|eur|€)?\b",
+        r"(?:€\s*)(\d+(?:[.,]\d{1,2})?)\b",
+    ]
+    for pattern in budget_patterns:
+        budget_match = re.search(pattern, s)
+        if budget_match:
+            result["budget"] = float(budget_match.group(1).replace(",", "."))
+            break
     if any(w in s for w in ["waterdicht", "regen", "regendicht", "tegen de regen", "buiten"]):
         result["waterproof"] = True
     if "stal" in s:
@@ -199,18 +210,27 @@ if st.session_state.last_query:
     criteria, ranked = recommend(st.session_state.last_query)
     st.divider()
     st.subheader("Bijpassende voorbeeldproducten")
-    st.caption("De rangschikking is gebaseerd op overeenkomende productkenmerken. Bij rijbroeken kun je kiezen voor kniegrip, fullgrip of geen grip. Dit is een demonstratiecatalogus, geen volledige live productfeed.")
+    st.caption("Eddie toont alleen producten uit de gevraagde categorie en rangschikt ze op overeenkomende kenmerken. Bij rijbroeken kun je kiezen voor kniegrip, fullgrip of geen grip. Dit is een demonstratiecatalogus, geen volledige live productfeed.")
 
-    budget_col, uplift_col = st.columns([1, 1])
-    with budget_col:
-        budget = st.number_input("Wat is je maximale budget? (€)", min_value=0.0, value=100.0, step=10.0, key="customer_budget")
-    with uplift_col:
-        uplift = st.selectbox("Toon ook opties boven je budget", [20, 25], format_func=lambda x: f"{x}% hoger", key="budget_uplift")
+    # Strikte categoriefilter: als de klant een productsoort noemt, toon uitsluitend
+    # producten uit die categorie. Zo verschijnen dekens nooit bij een rijbroekzoekopdracht.
+    requested_type = criteria.get("type")
+    if requested_type:
+        category_ranked = [item for item in ranked if item[1].get("type") == requested_type]
+    else:
+        category_ranked = ranked
+    priced = [(score, product, reasons) for score, product, reasons in category_ranked if product.get("price") is not None]
+    budget = criteria.get("budget")
+    uplift = 25  # Toon automatisch ook suggesties tot 25% boven het genoemde budget.
 
-    priced = [(score, product, reasons) for score, product, reasons in ranked if product.get("price") is not None]
-    within_budget = [(score, product, reasons) for score, product, reasons in priced if product["price"] <= budget]
-    upper_limit = budget * (1 + uplift / 100)
-    just_above = [(score, product, reasons) for score, product, reasons in priced if budget < product["price"] <= upper_limit]
+    if budget is not None:
+        within_budget = [(score, product, reasons) for score, product, reasons in priced if product["price"] <= budget]
+        upper_limit = budget * (1 + uplift / 100)
+        just_above = [(score, product, reasons) for score, product, reasons in priced if budget < product["price"] <= upper_limit]
+    else:
+        within_budget = category_ranked
+        just_above = []
+        upper_limit = None
 
     def show_product_cards(items, section_key):
         if not items:
@@ -234,22 +254,29 @@ if st.session_state.last_query:
                     else:
                         tags = [f"{product['weight']} gram", product["type"], "waterdicht" if product["waterproof"] else "niet waterdicht", "met hals" if product["neck"] else "zonder hals"]
                         st.caption(" · ".join(tags))
-                    st.write(f"€ {product['price']:.2f}")
+                    if product.get("price") is not None:
+                        st.write(f"€ {product['price']:.2f}")
+                    else:
+                        st.write("Prijs: bekijk de actuele prijs op de productpagina")
                     if product.get("url"):
                         st.link_button("Bekijk product bij Equidrôme", product["url"], use_container_width=True)
                     if reasons:
                         st.caption("Waarom getoond: " + ", ".join(reasons))
 
-    st.markdown(f"### Binnen jouw budget · tot € {budget:.2f}")
-    show_product_cards(within_budget, "within")
-    st.markdown(f"### Misschien is dit ook interessant voor je? ✨ · tot € {upper_limit:.2f}")
-    st.write(f"Ik heb ook opties gevonden die maximaal {uplift}% boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
-    show_product_cards(just_above, "above")
-    unknown_prices = [p for p in PRODUCTS if p.get("price") is None and (not criteria.get("type") or p.get("type") == criteria.get("type"))]
-    if unknown_prices:
-        st.caption("Een aantal passende voorbeeldproducten heeft geen ingevoerde prijs en is daarom niet meegenomen in de budgetfilter.")
+    if budget is not None:
+        st.markdown(f"### Binnen jouw budget · tot € {budget:.2f}")
+        show_product_cards(within_budget, "within")
+        st.markdown(f"### Misschien is dit ook interessant voor je? ✨ · tot € {upper_limit:.2f}")
+        st.write(f"Ik heb ook opties gevonden die maximaal {uplift}% boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
+        show_product_cards(just_above, "above")
+    else:
+        st.markdown("### Bijpassende voorbeeldproducten")
+        show_product_cards(within_budget, "matches")
+    unknown_prices = [p for p in PRODUCTS if p.get("price") is None and (not requested_type or p.get("type") == requested_type)]
+    if unknown_prices and budget is not None:
+        st.caption("Een aantal passende voorbeeldproducten heeft geen ingevoerde prijs en is daarom niet meegenomen in de budgetselectie.")
 
 st.divider()
 with st.expander("Wat gebeurt er achter de schermen?"):
-    st.write("Dit prototype haalt kenmerken uit gewone taal, zoals gewicht, type deken, waterdichtheid en hals. Daarna berekent Python per product een relevantiescore. In een echte webshop komen de productgegevens uit de productdatabase of een export; beschikbaarheid en prijzen moeten altijd uit de actuele webshopbron komen.")
+    st.write("Dit prototype haalt kenmerken uit gewone taal, zoals gewicht, type deken, waterdichtheid, hals en een genoemd budget (bijvoorbeeld 'rijbroek onder de 100 euro'). Daarna berekent Python per product een relevantiescore. In een echte webshop komen de productgegevens uit de productdatabase of een export; beschikbaarheid en prijzen moeten altijd uit de actuele webshopbron komen.")
     st.write("De demo gebruikt vaste voorbeeldregels en is dus nog geen volwaardige AI-chatbot. Een volgende stap kan een taalmodel zijn dat ook vrijere klantvragen begrijpt en verduidelijkende vragen stelt.")
