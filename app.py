@@ -139,7 +139,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-left, right = st.columns([1.25, 2.2], gap="large")
+left, right = st.columns([1., 2.2], gap="large")
 with left:
     st.markdown('<div class="mascot">', unsafe_allow_html=True)
     st.markdown("## 🐴 Hoi, ik ben Eddie!")
@@ -267,7 +267,7 @@ if st.session_state.last_query:
         st.markdown(f"### Binnen jouw budget · tot € {budget:.2f}")
         show_product_cards(within_budget, "within")
         st.markdown(f"### Misschien is dit ook interessant voor je? ✨ · tot € {upper_limit:.2f}")
-        st.write(f"Ik heb ook opties gevonden die maximaal {uplift}% boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
+        st.write(f"Ik heb ook opties gevonden die iets boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
         show_product_cards(just_above, "above")
     else:
         st.markdown("### Bijpassende voorbeeldproducten")
