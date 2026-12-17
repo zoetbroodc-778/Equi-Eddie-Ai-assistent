@@ -74,13 +74,13 @@ def parse_query(q):
         if budget_match:
             result["budget"] = float(budget_match.group(1).replace(",", "."))
             break
-    if any(w in s for w in ["waterdicht", "regen", "regendicht", "tegen de regen", "buiten"]):
+    if any(w in s for w in ["waterdicht", "water proof", "waterproof", "regen", "regendicht", "tegen de regen", "buiten"]):
         result["waterproof"] = True
     if "stal" in s:
         result["type"] = "staldeken"
     elif "fleece" in s:
         result["type"] = "fleecedeken"
-    elif any(w in s for w in ["outdoor", "buiten", "regendeken"]):
+    elif any(w in s for w in ["outdoor", "buiten", "regendeken", "waterdicht", "water proof", "waterproof", "regen", "regendicht"]):
         result["type"] = "outdoordeken"
     # Een algemene zoekopdracht "deken" is nog te breed: laat de klant kiezen.
     if result["type"] is None and "deken" in s:
@@ -168,7 +168,7 @@ with left:
     st.write("Jouw digitale winkelhulp. Vertel wat je nodig hebt; ik help je de juiste richting op.")
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
-        "Ik zoek een deken van 200 gram die tegen de regen kan",
+        "Ik zoek een deken",\n        "100 gram",\n        "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
         "Ik zoek een zwarte rijbroek",
@@ -198,10 +198,20 @@ with right:
         prompt = st.session_state.pop("pending_prompt")
 
     if prompt:
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        criteria, ranked = recommend(prompt)
-        lower_prompt = prompt.lower()
-        generic_blanket = ("deken" in lower_prompt and not any(term in lower_prompt for term in ["stal", "outdoor", "buiten", "regendeken", "fleece"]))
+        # Korte vervolginvoer zoals "100 gram", "met hals" of "onder 100 euro"
+        # wordt gecombineerd met de laatst gekozen productcategorie.
+        raw_prompt = prompt.strip()
+        followup_pattern = r"^(?:0|[1-9]\\d{1,3})\\s*(?:gram|gr|g)$|^(?:onder|tot|maximaal|max)\\s*(?:de\\s*)?(?:€\\s*)?\\d+(?:[.,]\\d{1,2})?\\s*(?:euro|eur|€)?$|^(?:met hals|zonder hals|waterdicht)$"
+        if st.session_state.last_query and re.match(followup_pattern, raw_prompt.lower()):
+            effective_prompt = st.session_state.last_query + " " + raw_prompt
+        else:
+            effective_prompt = raw_prompt
+        st.session_state.messages.append({"role": "user", "content": raw_prompt})
+        criteria, ranked = recommend(effective_prompt)
+        lower_prompt = effective_prompt.lower()
+        # Alleen bij een echt algemene zoekopdracht "deken" om verduidelijking vragen.
+        # Als de klant al outdoor, waterdicht, regen of fleece noemt, is het type duidelijk.
+        generic_blanket = ("deken" in lower_prompt and criteria.get("type") is None)
         if generic_blanket:
             st.session_state.pending_blanket_question = True
         if criteria["type"] == "rijbroek" and criteria.get("seat_grip") is None:
@@ -220,7 +230,7 @@ with right:
         summary = ", ".join(found) if found else "nog geen specifieke producteigenschappen"
         response = f"Ik begrijp dat je zoekt naar: **{summary}**. Ik heb de voorbeeldproducten daarop gerangschikt. Kijk vooral even of de eigenschappen passen."
         st.session_state.messages.append({"role": "assistant", "content": response})
-        st.session_state.last_query = prompt
+        st.session_state.last_query = effective_prompt
         st.rerun()
 
 if st.session_state.get("pending_blanket_question"):
@@ -259,6 +269,12 @@ if st.session_state.last_query and not st.session_state.get("pending_blanket_que
     else:
         category_ranked = ranked
 
+    # Als de klant een exact vulgewicht noemt (bijv. "100 gram"), toon dan
+    # uitsluitend dekens met exact dat gewicht.
+    requested_weight = criteria.get("weight")
+    if requested_weight is not None and requested_type in ["staldeken", "outdoordeken", "fleecedeken"]:
+        category_ranked = [item for item in category_ranked if item[1].get("weight") == requested_weight]
+
     requested_color = criteria.get("color")
     if requested_color:
         color_aliases = {
@@ -271,7 +287,16 @@ if st.session_state.last_query and not st.session_state.get("pending_blanket_que
         }
         aliases = color_aliases.get(requested_color, [requested_color])
         category_ranked = [item for item in category_ranked if any(a in (item[1].get("color", "") + " " + item[1].get("name", "")).lower() for a in aliases)]
-    priced = [(score, product, reasons) for score, product, reasons in category_ranked if product.get("price") is not None]
+    # Alleen producten met een individuele productpagina en bekende prijs opnemen.
+    # Zo verschijnen geen algemene homepage-links of prijsloze voorbeelden in de resultaten.
+    valid_products = [
+        item for item in category_ranked
+        if item[1].get("price") is not None
+        and item[1].get("url")
+        and "equidrome.nl/" in item[1]["url"]
+        and item[1]["url"].rstrip("/") != "https://www.equidrome.nl"
+    ]
+    priced = valid_products
     budget = criteria.get("budget")
     uplift = 25  # Toon automatisch ook suggesties tot 25% boven het genoemde budget.
 
@@ -280,7 +305,7 @@ if st.session_state.last_query and not st.session_state.get("pending_blanket_que
         upper_limit = budget * (1 + uplift / 100)
         just_above = [(score, product, reasons) for score, product, reasons in priced if budget < product["price"] <= upper_limit]
     else:
-        within_budget = category_ranked
+        within_budget = priced
         just_above = []
         upper_limit = None
 
