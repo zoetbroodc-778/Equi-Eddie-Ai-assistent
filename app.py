@@ -168,7 +168,9 @@ with left:
     st.write("Jouw digitale winkelhulp. Vertel wat je nodig hebt; ik help je de juiste richting op.")
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
-        "Ik zoek een deken",\n        "100 gram",\n        "Ik zoek een outdoordeken onder de 100 euro",
+        "Ik zoek een deken",
+        "100 gram",
+        "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
         "Ik zoek een zwarte rijbroek",
