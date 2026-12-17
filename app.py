@@ -10,11 +10,10 @@ PRODUCTS = [
     {"name": "Regendeken QHP Collection 250gr Linear Motion", "type": "outdoordeken", "weight": 250, "waterproof": True, "neck": False, "brand": "QHP", "price": 114.99, "description": "Warme, waterdichte regendeken met 250 gram vulling.", "color": "Blauw", "url": "https://www.equidrome.nl/regendeken-qhp-collection-250gr-linear-motion"},
     {"name": "Regendeken QHP Turnout Collection 300gr Grey Reflective", "type": "outdoordeken", "weight": 300, "waterproof": True, "neck": False, "brand": "QHP", "price": 91.99, "description": "Waterdichte 1200D regendeken met 300 gram vulling en reflecterende details.", "color": "Grijs", "url": "https://www.equidrome.nl/regendeken-qhp-turnout-collection-300gr-grey-reflective"},
     {"name": "Regendeken QHP Turnout Collection 50gr Mystic Blue", "type": "outdoordeken", "weight": 50, "waterproof": True, "neck": False, "brand": "QHP", "price": 86.39, "description": "Lichte waterdichte regendeken met 50 gram vulling.", "color": "Navy", "url": "https://www.equidrome.nl/regendeken-qhp-turnout-collection-50gr-mystic-blue"},
-    {"name": "Turnoutdeken LeMieux Arika Star 100g Navy", "type": "outdoordeken", "weight": 100, "waterproof": True, "neck": True, "brand": "LeMieux", "price": 149.99, "description": "Navy turnoutdeken met 100 gram vulling.", "color": "Navy", "url": "https://www.equidrome.nl/turnoutdeken-lemieux-arika-star-100g-navy-5063240098997"},
+    {"name": "Turnoutdeken LeMieux Arika Star 100g Navy", "type": "outdoordeken", "weight": 100, "waterproof": True, "neck": False, "brand": "LeMieux", "price": 119.99, "description": "Navy turnoutdeken met 100 gram vulling.", "color": "Navy", "url": "https://www.equidrome.nl/turnoutdeken-lemieux-arika-star-100g-navy-5063240098997"},
     {"name": "Regendeken QHP Collection 150gr Cloud Dancer", "type": "outdoordeken", "weight": 150, "waterproof": True, "neck": False, "brand": "QHP", "price": 115.99, "description": "Waterdichte regendeken met 150 gram vulling.", "color": "Cloud Dancer", "url": "https://www.equidrome.nl/regendeken-qhp-collection-150gr-cloud-dancer"},
     {"name": "Outdoordeken Imperial Riding Limited 100gr met hals Brown", "type": "outdoordeken", "weight": 100, "waterproof": True, "neck": True, "brand": "Imperial Riding", "price": 94.99, "description": "Outdoordeken met 100 gram vulling en halsdeel.", "color": "Bruin"},
-    {"name": "Staldeken QHP 300 gram blauw", "type": "staldeken", "weight": 300, "waterproof": False, "neck": False, "brand": "QHP", "price": 79.99, "description": "Staldeken 300 gram QHP..", "color": "Navy", "url": "https://www.equidrome.nl/staldeken-qhp-300-gram-blauw"},
-    {"name": "Staldeken Harry's Horse Highliner 200gr Navy", "type": "staldeken", "weight": 200, "waterproof": False, "neck": False, "brand": "Harry's Horse", "price": 84.95, "description": "Staldeken met 200 gram vulling, nylon voering en comfortabele halsaansluiting.", "color": "Navy", "url": "https://www.equidrome.nl/staldeken-harry-s-horse-highliner-200gr-navy"},
+    {"name": "Staldeken Harry's Horse Highliner 200gr Navy", "type": "staldeken", "weight": 200, "waterproof": False, "neck": False, "brand": "Harry's Horse", "price": 94.99, "description": "Staldeken met 200 gram vulling, nylon voering en comfortabele halsaansluiting.", "color": "Navy", "url": "https://www.equidrome.nl/staldeken-harry-s-horse-highliner-200gr-navy"},
     {"name": "Fleecedeken Eskadron Heritage Fleece Black", "type": "fleecedeken", "weight": 0, "waterproof": False, "neck": False, "brand": "Eskadron", "price": 69.95, "description": "Zwarte fleecedeken uit de Eskadron Heritage 2026-collectie.", "color": "Zwart", "url": "https://www.equidrome.nl/fleecedeken-eskadron-heritage-fleece-black"},
     {"name": "LeMieux Becca Black rijbroek", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "LeMieux", "price": 89.95, "description": "Zwarte hybride rijbroek met het comfort van een rijlegging en de uitstraling van een klassieke rijbroek.", "color": "Zwart", "grip": "Halve grip", "fit": "Stretchstof; dubbele haak-en-oogsluiting", "details": ["Zeer stretchy, zachte stof", "Halve grip voor extra stabiliteit in het zadel", "Lage zakken aan beide zijden"], "url": "https://www.equidrome.nl/rijbroek-lemieux-becca-black"},
     {"name": "QHP Oakleigh leggrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "QHP", "price": 109.99, "description": "Zwarte rijbroek met hoge taille en leggrip.", "color": "Zwart", "grip": "Leggrip", "fit": "Hoge taille", "details": ["Leggrip voor extra stabiliteit in het zadel", "Hoge taille", "Strassdetails op de steekzakken"], "url": "https://www.equidrome.nl/rijbroek-qhp-oakleigh-leggrip-black"},
@@ -170,9 +169,11 @@ with left:
     st.markdown("**Je kunt bijvoorbeeld vragen:**")
     examples = [
         "Ik zoek een deken",
+        "100 gram",
         "Ik zoek een outdoordeken onder de 100 euro",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
+        "Ik zoek een zwarte rijbroek",
         "Ik zoek een donkerblauwe rijbroek",
         "Ik zoek een lange zwarte jas",
         "Ik zoek een deken",
@@ -186,7 +187,7 @@ with left:
     st.markdown("[Bekijk alle damesrijbroeken en rijleggings op Equidrôme](https://www.equidrome.nl/ruiter/dames-ruiterkleding/dames-rijlegging) · [Bekijk de volledige webshop](https://www.equidrome.nl/ruiter)")
 
 with right:
-    st.title("Waar kan ik je mee helpen?")
+    st.title("Slim zoeken, op een natuurlijke manier")
     st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
     chat_area = st.container(height=330)
     with chat_area:
@@ -275,6 +276,12 @@ if st.session_state.last_query and not st.session_state.get("pending_blanket_que
     requested_weight = criteria.get("weight")
     if requested_weight is not None and requested_type in ["staldeken", "outdoordeken", "fleecedeken"]:
         category_ranked = [item for item in category_ranked if item[1].get("weight") == requested_weight]
+
+    # Halsvoorkeur is een harde eis: toon geen dekens die niet aan de
+    # gevraagde halsuitvoering voldoen.
+    requested_neck = criteria.get("neck")
+    if requested_neck is not None and requested_type in ["staldeken", "outdoordeken", "fleecedeken"]:
+        category_ranked = [item for item in category_ranked if item[1].get("neck") is requested_neck]
 
     requested_color = criteria.get("color")
     if requested_color:
