@@ -122,8 +122,8 @@ with left:
     st.caption("Demo met geselecteerde Equidrôme-producten. Prijs en voorraad kunnen wijzigen; controleer altijd de productpagina.")
 
 with right:
-    st.title("Slim zoeken, op een natuurlijke manier")
-    st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
+    st.title("Waar kan ik je vandaag mee helpen?")
+    st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen. Dit is puur voor de Demo.")
     chat_area = st.container(height=330)
     with chat_area:
         for msg in st.session_state.messages:
