@@ -12,19 +12,33 @@ PRODUCTS = [
     {"name": "Staldeken Basic", "type": "staldeken", "weight": 300, "waterproof": False, "neck": False, "brand": "Demo", "price": 69.95, "description": "Warme staldeken voor gebruik binnen."},
     {"name": "Fleece cooler", "type": "fleecedeken", "weight": 0, "waterproof": False, "neck": False, "brand": "Demo", "price": 39.95, "description": "Fleecedeken om je paard na het rijden droog te laten worden."},
     {"name": "LeMieux Becca Black rijbroek", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "LeMieux", "price": 89.95, "description": "Zwarte hybride rijbroek met het comfort van een rijlegging en de uitstraling van een klassieke rijbroek.", "color": "Zwart", "grip": "Halve grip", "fit": "Stretchstof; dubbele haak-en-oogsluiting", "details": ["Zeer stretchy, zachte stof", "Halve grip voor extra stabiliteit in het zadel", "Lage zakken aan beide zijden"], "url": "https://www.equidrome.nl/rijbroek-lemieux-becca-black"},
-    {"name": "EQPRO Eloise lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "EQPRO", "price": 169.99, "description": "Elegante lange zwarte jas uit de wintercollectie 2026/2027.", "color": "Zwart", "fit": "Lang model", "details": ["Extra bedekking door het lange model", "Zwarte, tijdloze uitvoering", "Controleer de beschikbare maten op de productpagina"], "url": "https://www.equidrome.nl/jas-eqpro-eloise-lang-zwart"},
-    {"name": "QHP Oakleigh leggrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "QHP", "price": 109.99, "description": "Zwarte rijbroek met hoge taille, leggrip en chique strassdetails.", "color": "Zwart", "grip": "Leggrip", "fit": "Hoge taille", "details": ["Leggrip voor extra stabiliteit in het zadel", "Hoge taille", "Strassdetails op de steekzakken"], "url": "https://www.equidrome.nl/rijbroek-qhp-oakleigh-leggrip-black"},
-    {"name": "Samshield Sierra lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": True, "neck": False, "brand": "Samshield", "price": 315.99, "description": "Lange, waterdichte winterjas tot op de knie met afneembare capuchon.", "color": "Zwart", "fit": "Tot op de knie", "details": ["Waterdicht en warm dankzij Dupont Sorona-vulling", "Afneembare capuchon en hoge kraag", "Dubbele voorzakken en subtiele Swarovski-details"], "url": "https://www.equidrome.nl/jas-samshield-sierra-black-3666534687338"},
-    {"name": "Cavalleria Toscana Long Hooded Nylon jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "Cavalleria Toscana", "price": None, "description": "Lange zwarte jas met capuchon en praktische details.", "color": "Zwart", "fit": "Lang model", "details": ["Afsluitbare ritszakken aan de voorkant", "Verstelbare capuchon met trekkoordjes", "Tailleceintuur en binnenzak met rits"], "url": "https://www.equidrome.nl/jas-cavalleria-toscana-long-hooded-nylon-black"},
+    {"name": "QHP Oakleigh leggrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "QHP", "price": 109.99, "description": "Zwarte rijbroek met hoge taille en leggrip.", "color": "Zwart", "grip": "Leggrip", "fit": "Hoge taille", "details": ["Leggrip voor extra stabiliteit in het zadel", "Hoge taille", "Strassdetails op de steekzakken"], "url": "https://www.equidrome.nl/rijbroek-qhp-oakleigh-leggrip-black"},
+    {"name": "Pikeur Cantira Matrix Griptec Selection Black", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Pikeur", "price": 189.99, "description": "Zwarte rijbroek uit de Pikeur Selection-collectie met Griptec-grip.", "color": "Zwart", "grip": "Griptec", "fit": "Maatopties op productpagina", "details": ["Griptec voor grip in het zadel", "Onderdeel van de Selection-collectie", "Controleer beschikbare maten op de productpagina"], "url": "https://www.equidrome.nl/rijbroek-pikeur-cantira-matrix-griptec-selection-black"},
+    {"name": "Kingsland Khloe fullgrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Kingsland", "price": None, "description": "Zwarte rijbroek met fullgrip en Tanatex® anti-stof- en waterafstotende technologie.", "color": "Zwart", "grip": "Fullgrip", "fit": "X-shape ontwerp", "details": ["Fullgrip", "Tanatex® anti-stof en waterafstotende technologie", "X-shape ontwerp voor gedefinieerde taille en bredere heupen"], "url": "https://www.equidrome.nl/rijbroek-kingsland-khloe-fullgrip-black"},
+    {"name": "EQPRO Eloise lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "EQPRO", "price": 169.99, "description": "Lange zwarte jas uit de EQPRO-collectie.", "color": "Zwart", "fit": "Lang model", "details": ["Lange pasvorm voor extra bedekking", "Zwarte uitvoering", "Controleer beschikbare maten en actuele prijs op de productpagina"], "url": "https://www.equidrome.nl/jas-eqpro-eloise-lang-zwart"},
+    {"name": "Cavalleria Toscana Long Hooded Nylon jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "Cavalleria Toscana", "price": 589.99, "description": "Lange zwarte nylon jas met capuchon en tailleceintuur.", "color": "Zwart", "fit": "Lang model met tailleceintuur", "details": ["Twee voorzakken met ritssluiting", "Capuchon met verstelbare trekkoordjes", "Binnenzak met rits en tailleceintuur"], "url": "https://www.equidrome.nl/jas-cavalleria-toscana-long-hooded-nylon-black"},
+
+    {"name": "Jas BR Jael dames Meteorite", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "BR", "price": None, "description": "Lange damesjas met capuchon en zakken; productpagina vermeldt maatopties.", "color": "Meteorite", "fit": "Damesmodel, lang", "details": ["Lange pasvorm", "Capuchon", "Zakken"], "url": "https://www.equidrome.nl/lange-jas-br-jael-dames-meteorite"},
+    {"name": "Jas BR Laila Lang Stratifield Sea", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "BR", "price": None, "description": "Lange BR-jas in Sea, onderdeel van de wintercollectie.", "color": "Sea", "fit": "Lang model", "details": ["Lange jas", "Wintercollectie 2026/2027"], "url": "https://www.equidrome.nl/jas-br-laila-lang-stratifield-sea"},
+    {"name": "Jas Samshield Michaela Navy", "type": "lange jas", "weight": 0, "waterproof": True, "neck": False, "brand": "Samshield", "price": None, "description": "Enkellange jas met ceintuur, afneembare capuchon en Dupont Sorona-vulling.", "color": "Navy", "fit": "Enkellang, getailleerd", "details": ["Afneembare capuchon", "Waterdicht en warm", "Dubbele voorzakken met rits"], "url": "https://www.equidrome.nl/jas-samshield-michaela-navy"},
+    {"name": "Rijbroek Harry's Horse Equitights Classy fullgrip Coffee-Quartz", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Harry's Horse", "price": None, "description": "Zomerse softshell rijlegging met hoge taille en siliconenprint op het zitvlak.", "color": "Coffee-Quartz", "grip": "Fullgrip", "fit": "Hoge taille", "details": ["Dunne, ademende softshellstof", "Rondgenaaid zitvlak met siliconenprint", "Elastische inzet rond de enkels"], "url": "https://www.equidrome.nl/rijbroek-harry-s-horse-equitights-classy-fullgrip-coffee-quartz"},
+    {"name": "Rijbroek Tommy Hilfiger Hope Black", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Tommy Hilfiger", "price": 159.99, "description": "Zwarte rijbroek uit de Tommy Hilfiger ruitercollectie.", "color": "Black", "grip": "Controleer zitvlak op productpagina", "fit": "Maatopties op productpagina", "details": ["Zwarte uitvoering", "Controleer gripuitvoering en maten op productpagina"], "url": "https://www.equidrome.nl/"},
+    {"name": "Rijbroek Tommy Hilfiger Mia fullgrip Optic White", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Tommy Hilfiger", "price": 169.99, "description": "Rijbroek in Optic White met fullgrip.", "color": "Optic White", "grip": "Fullgrip", "fit": "Maatopties op productpagina", "details": ["Fullgrip", "Witte uitvoering"], "url": "https://www.equidrome.nl/"},
     {"name": "Outdoor light", "type": "outdoordeken", "weight": 100, "waterproof": True, "neck": True, "brand": "Demo", "price": 79.95, "description": "Lichte waterdichte deken met hals."},
     {"name": "Staldeken Comfort", "type": "staldeken", "weight": 200, "waterproof": False, "neck": True, "brand": "Demo", "price": 84.95, "description": "Staldeken met 200 gram vulling en hals."},
 ]
 
 def parse_query(q):
     s = q.lower()
-    result = {"weight": None, "waterproof": None, "type": None, "neck": None}
+    result = {"weight": None, "waterproof": None, "type": None, "neck": None, "seat_grip": None}
     if any(w in s for w in ["rijbroek", "rijlegging", "broek"]):
         result["type"] = "rijbroek"
+        if any(w in s for w in ["fullgrip", "full grip", "hele zitvlak", "volledig zitvlak"]):
+            result["seat_grip"] = "fullgrip"
+        elif any(w in s for w in ["kniegrip", "kneegrip", "grip op de knie", "knieën"]):
+            result["seat_grip"] = "kneegrip"
+        elif any(w in s for w in ["zonder grip", "geen grip", "glad zitvlak"]):
+            result["seat_grip"] = "geen grip"
     elif any(w in s for w in ["lange jas", "lange winterjas", "jas"]):
         result["type"] = "lange jas"
     m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:gram|gr|g)\b", s)
@@ -77,6 +91,17 @@ def score_product(p, criteria):
             reasons.append("juiste kledingcategorie")
         else:
             score -= 100
+    if criteria.get("seat_grip") and p["type"] == "rijbroek":
+        grip = (p.get("grip") or "").lower()
+        wanted = criteria["seat_grip"]
+        if wanted == "fullgrip" and "full" in grip:
+            score += 80
+        elif wanted == "kneegrip" and ("knie" in grip or "knee" in grip):
+            score += 80
+        elif wanted == "geen grip" and not grip:
+            score += 80
+        else:
+            score -= 20
     return score, reasons
 
 def recommend(q):
@@ -113,6 +138,8 @@ with left:
         "Ik zoek een deken van 200 gram die tegen de regen kan",
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
+        "Ik zoek een zwarte rijbroek",
+        "Ik zoek een lange zwarte jas",
     ]
     for example in examples:
         if st.button(example, use_container_width=True):
@@ -120,10 +147,11 @@ with left:
     st.markdown("</div>", unsafe_allow_html=True)
     st.write("")
     st.caption("Demo met geselecteerde Equidrôme-producten. Prijs en voorraad kunnen wijzigen; controleer altijd de productpagina.")
+    st.markdown("[Bekijk alle damesrijbroeken en rijleggings op Equidrôme](https://www.equidrome.nl/ruiter/dames-ruiterkleding/dames-rijlegging) · [Bekijk de volledige webshop](https://www.equidrome.nl/ruiter)")
 
 with right:
-    st.title("Waar kan ik je vandaag mee helpen?")
-    st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen. Dit is puur voor de Demo.")
+    st.title("Slim zoeken, op een natuurlijke manier")
+    st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
     chat_area = st.container(height=330)
     with chat_area:
         for msg in st.session_state.messages:
@@ -137,6 +165,8 @@ with right:
     if prompt:
         st.session_state.messages.append({"role": "user", "content": prompt})
         criteria, ranked = recommend(prompt)
+        if criteria["type"] == "rijbroek" and criteria.get("seat_grip") is None:
+            st.session_state.pending_grip_question = True
         found = []
         if criteria["weight"] is not None:
             found.append(f"{criteria['weight']} gram")
@@ -154,11 +184,22 @@ with right:
         st.session_state.last_query = prompt
         st.rerun()
 
+if st.session_state.get("pending_grip_question"):
+    st.info("🐴 Eddie: Wat voor zitvlak zoek je bij je rijbroek?")
+    grip_cols = st.columns(3)
+    for col, label, value in zip(grip_cols, ["Kniegrip", "Fullgrip", "Geen grip"], ["kniegrip", "fullgrip", "geen grip"]):
+        with col:
+            if st.button(label, use_container_width=True):
+                st.session_state.last_query += " " + value
+                st.session_state.messages.append({"role": "assistant", "content": f"Top! Ik zoek rijbroeken met {label.lower()}."})
+                st.session_state.pending_grip_question = False
+                st.rerun()
+
 if st.session_state.last_query:
     criteria, ranked = recommend(st.session_state.last_query)
     st.divider()
     st.subheader("Bijpassende voorbeeldproducten")
-    st.caption("De rangschikking is gebaseerd op overeenkomende productkenmerken. Bij kleding kun je bijvoorbeeld zoeken op rijbroek, jas, zwart of grip. Prijs en voorraad controleer je op de Equidrôme-productpagina.")
+    st.caption("De rangschikking is gebaseerd op overeenkomende productkenmerken. Bij rijbroeken kun je kiezen voor kniegrip, fullgrip of geen grip. Dit is een demonstratiecatalogus, geen volledige live productfeed.")
     cols = st.columns(2)
     for i, (score, product, reasons) in enumerate(ranked[:6]):
         with cols[i % 2]:
