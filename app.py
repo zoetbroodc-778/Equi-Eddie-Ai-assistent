@@ -178,8 +178,8 @@ with left:
         "Ik zoek een lange zwarte jas",
         "Ik zoek een deken",
     ]
-    for example in examples:
-        if st.button(example, use_container_width=True):
+    for example_index, example in enumerate(examples):
+        if st.button(example, use_container_width=True, key=f"example_{example_index}"):
             st.session_state.pending_prompt = example
     st.markdown("</div>", unsafe_allow_html=True)
     st.write("")
