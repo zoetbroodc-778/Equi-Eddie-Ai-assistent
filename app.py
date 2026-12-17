@@ -15,6 +15,10 @@ PRODUCTS = [
     {"name": "QHP Oakleigh leggrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "QHP", "price": 109.99, "description": "Zwarte rijbroek met hoge taille en leggrip.", "color": "Zwart", "grip": "Leggrip", "fit": "Hoge taille", "details": ["Leggrip voor extra stabiliteit in het zadel", "Hoge taille", "Strassdetails op de steekzakken"], "url": "https://www.equidrome.nl/rijbroek-qhp-oakleigh-leggrip-black"},
     {"name": "Pikeur Cantira Matrix Griptec Selection Black", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Pikeur", "price": 189.99, "description": "Zwarte rijbroek uit de Pikeur Selection-collectie met Griptec-grip.", "color": "Zwart", "grip": "Griptec", "fit": "Maatopties op productpagina", "details": ["Griptec voor grip in het zadel", "Onderdeel van de Selection-collectie", "Controleer beschikbare maten op de productpagina"], "url": "https://www.equidrome.nl/rijbroek-pikeur-cantira-matrix-griptec-selection-black"},
     {"name": "Kingsland Khloe fullgrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Kingsland", "price": None, "description": "Zwarte rijbroek met fullgrip en Tanatex® anti-stof- en waterafstotende technologie.", "color": "Zwart", "grip": "Fullgrip", "fit": "X-shape ontwerp", "details": ["Fullgrip", "Tanatex® anti-stof en waterafstotende technologie", "X-shape ontwerp voor gedefinieerde taille en bredere heupen"], "url": "https://www.equidrome.nl/rijbroek-kingsland-khloe-fullgrip-black"},
+    {"name": "Rijbroek Imperial Riding GlamRide fullgrip Navy", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Imperial Riding", "price": 99.95, "description": "Navy rijbroek met fullgrip en comfortabele stretchstof.", "color": "Navy", "grip": "Fullgrip", "fit": "4-way stretch", "details": ["Fullgrip zitvlak", "Navy uitvoering", "Hoge taille"], "url": "https://www.equidrome.nl/rijbroek-imperial-riding-glamride-fullgrip-navy"},
+    {"name": "Rijbroek HV Polo Femmy fullgrip Navy", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "HV Polo", "price": 119.99, "description": "Navy rijbroek met fullgrip voor training en dagelijks gebruik.", "color": "Navy", "grip": "Fullgrip", "fit": "Comfortabele pasvorm", "details": ["Fullgrip zitvlak", "Navy uitvoering"], "url": "https://www.equidrome.nl/rijbroek-hv-polo-femmy-fullgrip-navy"},
+    {"name": "Rijbroek Montar MoBen kniegrip Dark Navy", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Montar", "price": 149.99, "description": "Herenrijbroek in Dark Navy met siliconen kniegrip.", "color": "Dark Navy", "grip": "Kniegrip", "fit": "4-way stretch; herenmodel", "details": ["Siliconen kniegrip", "Ademende stretchstof", "Elastische beensluiting"], "url": "https://www.equidrome.nl/rijbroek-montar-moben-kniegrip-dark-navy"},
+    {"name": "Rijbroek Samshield Cassy Floral fullgrip Navy", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "Samshield", "price": 279.00, "description": "Navy rijbroek met fullgrip en florale details.", "color": "Navy", "grip": "Fullgrip", "fit": "Maatopties op productpagina", "details": ["Fullgrip zitvlak", "Navy uitvoering", "Florale details"], "url": "https://www.equidrome.nl/rijbroek-samshield-cassy-floral-fullgrip-navy"},
     {"name": "EQPRO Eloise lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "EQPRO", "price": 169.99, "description": "Lange zwarte jas uit de EQPRO-collectie.", "color": "Zwart", "fit": "Lang model", "details": ["Lange pasvorm voor extra bedekking", "Zwarte uitvoering", "Controleer beschikbare maten en actuele prijs op de productpagina"], "url": "https://www.equidrome.nl/jas-eqpro-eloise-lang-zwart"},
     {"name": "Cavalleria Toscana Long Hooded Nylon jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "Cavalleria Toscana", "price": 589.99, "description": "Lange zwarte nylon jas met capuchon en tailleceintuur.", "color": "Zwart", "fit": "Lang model met tailleceintuur", "details": ["Twee voorzakken met ritssluiting", "Capuchon met verstelbare trekkoordjes", "Binnenzak met rits en tailleceintuur"], "url": "https://www.equidrome.nl/jas-cavalleria-toscana-long-hooded-nylon-black"},
 
@@ -30,7 +34,7 @@ PRODUCTS = [
 
 def parse_query(q):
     s = q.lower()
-    result = {"weight": None, "waterproof": None, "type": None, "neck": None, "seat_grip": None, "budget": None}
+    result = {"weight": None, "waterproof": None, "type": None, "neck": None, "seat_grip": None, "budget": None, "color": None}
     if any(w in s for w in ["rijbroek", "rijlegging", "broek"]):
         result["type"] = "rijbroek"
         if any(w in s for w in ["fullgrip", "full grip", "hele zitvlak", "volledig zitvlak"]):
@@ -41,6 +45,19 @@ def parse_query(q):
             result["seat_grip"] = "geen grip"
     elif any(w in s for w in ["lange jas", "lange winterjas", "jas"]):
         result["type"] = "lange jas"
+    color_terms = {
+        "navy": ["navy", "donkerblauw", "donker blauw", "marineblauw", "marine blauw"],
+        "blauw": ["blauw", "blue"],
+        "zwart": ["zwart", "zwarte", "black"],
+        "wit": ["wit", "witte", "white"],
+        "bruin": ["bruin", "bruine", "brown", "chocolate", "coffee"],
+        "grijs": ["grijs", "grijze", "grey", "gray", "antraciet", "anthracite"],
+        "groen": ["groen", "groene", "green", "forest"]
+    }
+    for normalized, terms in color_terms.items():
+        if any(term in s for term in terms):
+            result["color"] = normalized
+            break
     m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:gram|gr|g)\b", s)
     if m:
         result["weight"] = int(m.group(1))
@@ -63,6 +80,9 @@ def parse_query(q):
         result["type"] = "fleecedeken"
     elif any(w in s for w in ["outdoor", "buiten", "regendeken"]):
         result["type"] = "outdoordeken"
+    # Een algemene zoekopdracht "deken" is nog te breed: laat de klant kiezen.
+    if result["type"] is None and "deken" in s:
+        result["type"] = None
     if any(w in s for w in ["met hals", "hals eraan", "halsdeel"]):
         result["neck"] = True
     elif any(w in s for w in ["zonder hals", "geen hals"]):
@@ -139,7 +159,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-left, right = st.columns([1., 2.2], gap="large")
+left, right = st.columns([1.25, 2.2], gap="large")
 with left:
     st.markdown('<div class="mascot">', unsafe_allow_html=True)
     st.markdown("## 🐴 Hoi, ik ben Eddie!")
@@ -150,7 +170,9 @@ with left:
         "Een waterdichte outdoordeken met hals",
         "Ik zoek een staldeken van 300 gram",
         "Ik zoek een zwarte rijbroek",
+        "Ik zoek een donkerblauwe rijbroek",
         "Ik zoek een lange zwarte jas",
+        "Ik zoek een deken",
     ]
     for example in examples:
         if st.button(example, use_container_width=True):
@@ -161,7 +183,7 @@ with left:
     st.markdown("[Bekijk alle damesrijbroeken en rijleggings op Equidrôme](https://www.equidrome.nl/ruiter/dames-ruiterkleding/dames-rijlegging) · [Bekijk de volledige webshop](https://www.equidrome.nl/ruiter)")
 
 with right:
-    st.title("Waar kan ik je mee helpen?")
+    st.title("Slim zoeken, op een natuurlijke manier")
     st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
     chat_area = st.container(height=330)
     with chat_area:
@@ -176,6 +198,10 @@ with right:
     if prompt:
         st.session_state.messages.append({"role": "user", "content": prompt})
         criteria, ranked = recommend(prompt)
+        lower_prompt = prompt.lower()
+        generic_blanket = ("deken" in lower_prompt and not any(term in lower_prompt for term in ["stal", "outdoor", "buiten", "regendeken", "fleece"]))
+        if generic_blanket:
+            st.session_state.pending_blanket_question = True
         if criteria["type"] == "rijbroek" and criteria.get("seat_grip") is None:
             st.session_state.pending_grip_question = True
         found = []
@@ -195,6 +221,17 @@ with right:
         st.session_state.last_query = prompt
         st.rerun()
 
+if st.session_state.get("pending_blanket_question"):
+    st.info("🐴 Eddie: Bedoel je een staldeken of een outdoordeken? Een staldeken is bedoeld voor binnen/stal; een outdoordeken is bedoeld voor buiten en is doorgaans waterafstotend of waterdicht.")
+    blanket_cols = st.columns(2)
+    for col, label, value in zip(blanket_cols, ["Staldeken", "Outdoordeken"], ["staldeken", "outdoordeken"]):
+        with col:
+            if st.button(label, use_container_width=True):
+                st.session_state.last_query += " " + value
+                st.session_state.messages.append({"role": "assistant", "content": f"Helemaal goed! Ik zoek naar een {value}."})
+                st.session_state.pending_blanket_question = False
+                st.rerun()
+
 if st.session_state.get("pending_grip_question"):
     st.info("🐴 Eddie: Wat voor zitvlak zoek je bij je rijbroek?")
     grip_cols = st.columns(3)
@@ -206,7 +243,7 @@ if st.session_state.get("pending_grip_question"):
                 st.session_state.pending_grip_question = False
                 st.rerun()
 
-if st.session_state.last_query:
+if st.session_state.last_query and not st.session_state.get("pending_blanket_question"):
     criteria, ranked = recommend(st.session_state.last_query)
     st.divider()
     st.subheader("Bijpassende voorbeeldproducten")
@@ -219,6 +256,19 @@ if st.session_state.last_query:
         category_ranked = [item for item in ranked if item[1].get("type") == requested_type]
     else:
         category_ranked = ranked
+
+    requested_color = criteria.get("color")
+    if requested_color:
+        color_aliases = {
+            "navy": ["navy", "dark navy", "donkerblauw", "marineblauw", "blue", "cosmic blue", "galactic blue"],
+            "blauw": ["blue", "navy", "dark navy", "donkerblauw", "marineblauw", "cosmic blue", "galactic blue"],
+            "zwart": ["zwart", "black"], "wit": ["wit", "white", "optic white"],
+            "bruin": ["bruin", "brown", "chocolate", "coffee", "bracken"],
+            "grijs": ["grijs", "grey", "gray", "anthracite", "shadow steel"],
+            "groen": ["groen", "green", "forest"]
+        }
+        aliases = color_aliases.get(requested_color, [requested_color])
+        category_ranked = [item for item in category_ranked if any(a in (item[1].get("color", "") + " " + item[1].get("name", "")).lower() for a in aliases)]
     priced = [(score, product, reasons) for score, product, reasons in category_ranked if product.get("price") is not None]
     budget = criteria.get("budget")
     uplift = 25  # Toon automatisch ook suggesties tot 25% boven het genoemde budget.
@@ -267,7 +317,7 @@ if st.session_state.last_query:
         st.markdown(f"### Binnen jouw budget · tot € {budget:.2f}")
         show_product_cards(within_budget, "within")
         st.markdown(f"### Misschien is dit ook interessant voor je? ✨ · tot € {upper_limit:.2f}")
-        st.write(f"Ik heb ook opties gevonden die iets boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
+        st.write(f"Ik heb ook opties gevonden die maximaal {uplift}% boven je budget liggen. Misschien zit jouw perfecte match ertussen!")
         show_product_cards(just_above, "above")
     else:
         st.markdown("### Bijpassende voorbeeldproducten")
@@ -278,5 +328,5 @@ if st.session_state.last_query:
 
 st.divider()
 with st.expander("Wat gebeurt er achter de schermen?"):
-    st.write("Dit prototype haalt kenmerken uit gewone taal, zoals gewicht, type deken, waterdichtheid, hals en een genoemd budget (bijvoorbeeld 'rijbroek onder de 100 euro'). Daarna berekent Python per product een relevantiescore. In een echte webshop komen de productgegevens uit de productdatabase of een export; beschikbaarheid en prijzen moeten altijd uit de actuele webshopbron komen.")
+    st.write("Dit prototype haalt kenmerken uit gewone taal, zoals gewicht, type deken, waterdichtheid, hals, kleur en een genoemd budget (bijvoorbeeld 'rijbroek onder de 100 euro'). Daarna berekent Python per product een relevantiescore. In een echte webshop komen de productgegevens uit de productdatabase of een export; beschikbaarheid en prijzen moeten altijd uit de actuele webshopbron komen.")
     st.write("De demo gebruikt vaste voorbeeldregels en is dus nog geen volwaardige AI-chatbot. Een volgende stap kan een taalmodel zijn dat ook vrijere klantvragen begrijpt en verduidelijkende vragen stelt.")
