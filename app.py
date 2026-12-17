@@ -1,0 +1,194 @@
+import re
+import streamlit as st
+
+st.set_page_config(page_title="Equidrôme | Slimme zoekassistent", page_icon="🐴", layout="wide")
+
+# DEMO-CATALOGUS: voorbeeldproducten, geen live Equidrôme-productfeed.
+PRODUCTS = [
+    {"name": "QHP Outdoor deken", "type": "outdoordeken", "weight": 200, "waterproof": True, "neck": False, "brand": "QHP", "price": 89.95, "description": "Waterdichte outdoordeken voor wisselvallig weer."},
+    {"name": "QHP Winterdeken met hals", "type": "outdoordeken", "weight": 300, "waterproof": True, "neck": True, "brand": "QHP", "price": 119.95, "description": "Warme waterdichte winterdeken met vaste hals."},
+    {"name": "LeMieux Arika Star", "type": "outdoordeken", "weight": 0, "waterproof": True, "neck": False, "brand": "LeMieux", "price": 179.95, "description": "Lichte waterdichte regendeken zonder vulling."},
+    {"name": "QHP Cloud Dancer", "type": "outdoordeken", "weight": 150, "waterproof": True, "neck": False, "brand": "QHP", "price": 99.95, "description": "Licht gevoerde waterdichte deken."},
+    {"name": "Staldeken Basic", "type": "staldeken", "weight": 300, "waterproof": False, "neck": False, "brand": "Demo", "price": 69.95, "description": "Warme staldeken voor gebruik binnen."},
+    {"name": "Fleece cooler", "type": "fleecedeken", "weight": 0, "waterproof": False, "neck": False, "brand": "Demo", "price": 39.95, "description": "Fleecedeken om je paard na het rijden droog te laten worden."},
+    {"name": "LeMieux Becca Black rijbroek", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "LeMieux", "price": 89.95, "description": "Zwarte hybride rijbroek met het comfort van een rijlegging en de uitstraling van een klassieke rijbroek.", "color": "Zwart", "grip": "Halve grip", "fit": "Stretchstof; dubbele haak-en-oogsluiting", "details": ["Zeer stretchy, zachte stof", "Halve grip voor extra stabiliteit in het zadel", "Lage zakken aan beide zijden"], "url": "https://www.equidrome.nl/rijbroek-lemieux-becca-black"},
+    {"name": "EQPRO Eloise lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "EQPRO", "price": 169.99, "description": "Elegante lange zwarte jas uit de wintercollectie 2026/2027.", "color": "Zwart", "fit": "Lang model", "details": ["Extra bedekking door het lange model", "Zwarte, tijdloze uitvoering", "Controleer de beschikbare maten op de productpagina"], "url": "https://www.equidrome.nl/jas-eqpro-eloise-lang-zwart"},
+    {"name": "QHP Oakleigh leggrip rijbroek zwart", "type": "rijbroek", "weight": 0, "waterproof": False, "neck": False, "brand": "QHP", "price": 109.99, "description": "Zwarte rijbroek met hoge taille, leggrip en chique strassdetails.", "color": "Zwart", "grip": "Leggrip", "fit": "Hoge taille", "details": ["Leggrip voor extra stabiliteit in het zadel", "Hoge taille", "Strassdetails op de steekzakken"], "url": "https://www.equidrome.nl/rijbroek-qhp-oakleigh-leggrip-black"},
+    {"name": "Samshield Sierra lange jas zwart", "type": "lange jas", "weight": 0, "waterproof": True, "neck": False, "brand": "Samshield", "price": 315.99, "description": "Lange, waterdichte winterjas tot op de knie met afneembare capuchon.", "color": "Zwart", "fit": "Tot op de knie", "details": ["Waterdicht en warm dankzij Dupont Sorona-vulling", "Afneembare capuchon en hoge kraag", "Dubbele voorzakken en subtiele Swarovski-details"], "url": "https://www.equidrome.nl/jas-samshield-sierra-black-3666534687338"},
+    {"name": "Cavalleria Toscana Long Hooded Nylon jas zwart", "type": "lange jas", "weight": 0, "waterproof": False, "neck": False, "brand": "Cavalleria Toscana", "price": None, "description": "Lange zwarte jas met capuchon en praktische details.", "color": "Zwart", "fit": "Lang model", "details": ["Afsluitbare ritszakken aan de voorkant", "Verstelbare capuchon met trekkoordjes", "Tailleceintuur en binnenzak met rits"], "url": "https://www.equidrome.nl/jas-cavalleria-toscana-long-hooded-nylon-black"},
+    {"name": "Outdoor light", "type": "outdoordeken", "weight": 100, "waterproof": True, "neck": True, "brand": "Demo", "price": 79.95, "description": "Lichte waterdichte deken met hals."},
+    {"name": "Staldeken Comfort", "type": "staldeken", "weight": 200, "waterproof": False, "neck": True, "brand": "Demo", "price": 84.95, "description": "Staldeken met 200 gram vulling en hals."},
+]
+
+def parse_query(q):
+    s = q.lower()
+    result = {"weight": None, "waterproof": None, "type": None, "neck": None}
+    if any(w in s for w in ["rijbroek", "rijlegging", "broek"]):
+        result["type"] = "rijbroek"
+    elif any(w in s for w in ["lange jas", "lange winterjas", "jas"]):
+        result["type"] = "lange jas"
+    m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:gram|gr|g)\b", s)
+    if m:
+        result["weight"] = int(m.group(1))
+    if any(w in s for w in ["waterdicht", "regen", "regendicht", "tegen de regen", "buiten"]):
+        result["waterproof"] = True
+    if "stal" in s:
+        result["type"] = "staldeken"
+    elif "fleece" in s:
+        result["type"] = "fleecedeken"
+    elif any(w in s for w in ["outdoor", "buiten", "regendeken"]):
+        result["type"] = "outdoordeken"
+    if any(w in s for w in ["met hals", "hals eraan", "halsdeel"]):
+        result["neck"] = True
+    elif any(w in s for w in ["zonder hals", "geen hals"]):
+        result["neck"] = False
+    return result
+
+def score_product(p, criteria):
+    score = 0
+    reasons = []
+    if criteria["weight"] is not None:
+        if p["weight"] == criteria["weight"]:
+            score += 100
+            reasons.append(f"{p['weight']} gram: exacte overeenkomst")
+        else:
+            score -= min(abs(p["weight"] - criteria["weight"]) * 0.35, 45)
+    if criteria["waterproof"] is True:
+        if p["waterproof"]:
+            score += 35
+            reasons.append("waterdicht")
+        else:
+            score -= 80
+    if criteria["type"]:
+        if p["type"] == criteria["type"]:
+            score += 30
+            reasons.append("juiste soort deken")
+        else:
+            score -= 45
+    if criteria["neck"] is not None:
+        if p["neck"] == criteria["neck"]:
+            score += 12
+            reasons.append("halsvoorkeur passend")
+        else:
+            score -= 8
+    if criteria["type"] in ["rijbroek", "lange jas"]:
+        if p["type"] == criteria["type"]:
+            score += 100
+            reasons.append("juiste kledingcategorie")
+        else:
+            score -= 100
+    return score, reasons
+
+def recommend(q):
+    criteria = parse_query(q)
+    ranked = []
+    for p in PRODUCTS:
+        score, reasons = score_product(p, criteria)
+        ranked.append((score, p, reasons))
+    ranked.sort(key=lambda x: x[0], reverse=True)
+    return criteria, ranked
+
+if "messages" not in st.session_state:
+    st.session_state.messages = [
+        {"role": "assistant", "content": "Hoi! Ik ben Equi, de digitale winkelhulp van Equidrôme. 🐴 Waar kan ik je mee helpen? Vertel maar wat je zoekt, bijvoorbeeld: ‘Ik zoek een deken van 200 gram die tegen de regen kan.’"}
+    ]
+if "last_query" not in st.session_state:
+    st.session_state.last_query = ""
+
+st.markdown("""
+<style>
+.block-container {padding-top: 1.8rem; max-width: 1150px;}
+.mascot {background: #f2ece3; border: 1px solid #dfd2c2; border-radius: 18px; padding: 18px;}
+.small-note {color: #827568; font-size: .85rem;}
+</style>
+""", unsafe_allow_html=True)
+
+left, right = st.columns([1.25, 2.2], gap="large")
+with left:
+    st.markdown('<div class="mascot">', unsafe_allow_html=True)
+    st.markdown("## 🐴 Hoi, ik ben Equi!")
+    st.write("Jouw digitale winkelhulp. Vertel wat je nodig hebt; ik help je de juiste richting op.")
+    st.markdown("**Je kunt bijvoorbeeld vragen:**")
+    examples = [
+        "Ik zoek een deken van 200 gram die tegen de regen kan",
+        "Een waterdichte outdoordeken met hals",
+        "Ik zoek een staldeken van 300 gram",
+    ]
+    for example in examples:
+        if st.button(example, use_container_width=True):
+            st.session_state.pending_prompt = example
+    st.markdown("</div>", unsafe_allow_html=True)
+    st.write("")
+    st.caption("Demo met geselecteerde Equidrôme-producten. Prijs en voorraad kunnen wijzigen; controleer altijd de productpagina.")
+
+with right:
+    st.title("Slim zoeken, op een natuurlijke manier")
+    st.write("Een klant hoeft niet precies de juiste filters of productnaam te kennen.")
+    chat_area = st.container(height=330)
+    with chat_area:
+        for msg in st.session_state.messages:
+            with st.chat_message(msg["role"], avatar="🐴" if msg["role"] == "assistant" else "🙂"):
+                st.write(msg["content"])
+
+    prompt = st.chat_input("Vertel Equi wat je zoekt…")
+    if "pending_prompt" in st.session_state:
+        prompt = st.session_state.pop("pending_prompt")
+
+    if prompt:
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        criteria, ranked = recommend(prompt)
+        found = []
+        if criteria["weight"] is not None:
+            found.append(f"{criteria['weight']} gram")
+        if criteria["waterproof"]:
+            found.append("waterdicht / geschikt voor regen")
+        if criteria["type"]:
+            found.append(criteria["type"])
+        if criteria["neck"] is True:
+            found.append("met hals")
+        elif criteria["neck"] is False:
+            found.append("zonder hals")
+        summary = ", ".join(found) if found else "nog geen specifieke producteigenschappen"
+        response = f"Ik begrijp dat je zoekt naar: **{summary}**. Ik heb de voorbeeldproducten daarop gerangschikt. Kijk vooral even of de eigenschappen passen."
+        st.session_state.messages.append({"role": "assistant", "content": response})
+        st.session_state.last_query = prompt
+        st.rerun()
+
+if st.session_state.last_query:
+    criteria, ranked = recommend(st.session_state.last_query)
+    st.divider()
+    st.subheader("Bijpassende voorbeeldproducten")
+    st.caption("De rangschikking is gebaseerd op overeenkomende productkenmerken. Bij kleding kun je bijvoorbeeld zoeken op rijbroek, jas, zwart of grip. Prijs en voorraad controleer je op de Equidrôme-productpagina.")
+    cols = st.columns(2)
+    for i, (score, product, reasons) in enumerate(ranked[:6]):
+        with cols[i % 2]:
+            with st.container(border=True):
+                st.markdown(f"**{i+1}. {product['name']}**")
+                st.write(product["description"])
+                if product["type"] in ["rijbroek", "lange jas"]:
+                    apparel_tags = [product.get("brand", ""), product.get("color", "")]
+                    if product.get("grip"):
+                        apparel_tags.append(product["grip"])
+                    if product.get("fit"):
+                        apparel_tags.append(product["fit"])
+                    st.caption(" · ".join(x for x in apparel_tags if x))
+                    for detail in product.get("details", []):
+                        st.markdown(f"- {detail}")
+                else:
+                    tags = [f"{product['weight']} gram", product["type"], "waterdicht" if product["waterproof"] else "niet waterdicht", "met hals" if product["neck"] else "zonder hals"]
+                    st.caption(" · ".join(tags))
+                if product.get("price") is not None:
+                    st.write(f"€ {product['price']:.2f}")
+                else:
+                    st.caption("Prijs bekijken op de productpagina")
+                if product.get("url"):
+                    st.link_button("Bekijk product bij Equidrôme", product["url"], use_container_width=True)
+                if reasons:
+                    st.caption("Waarom getoond: " + ", ".join(reasons))
+                else:
+                    st.caption("Minder sterke overeenkomst met de zoekopdracht.")
+
+st.divider()
+with st.expander("Wat gebeurt er achter de schermen?"):
+    st.write("Dit prototype haalt kenmerken uit gewone taal, zoals gewicht, type deken, waterdichtheid en hals. Daarna berekent Python per product een relevantiescore. In een echte webshop komen de productgegevens uit de productdatabase of een export; beschikbaarheid en prijzen moeten altijd uit de actuele webshopbron komen.")
+    st.write("De demo gebruikt vaste voorbeeldregels en is dus nog geen volwaardige AI-chatbot. Een volgende stap kan een taalmodel zijn dat ook vrijere klantvragen begrijpt en verduidelijkende vragen stelt.")
