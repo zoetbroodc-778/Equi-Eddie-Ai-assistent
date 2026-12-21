@@ -136,13 +136,58 @@ def score_product(p, criteria):
             score -= 20
     return score, reasons
 
+def normalize_text(text):
+    text = text.lower()
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return text.strip()
+    
 def recommend(q):
     criteria = parse_query(q)
+
+    # Woorden die niet belangrijk zijn bij het zoeken op productnaam
+    stopwords = {
+        "ik", "zoek", "naar", "een", "de", "het",
+        "voor", "met", "van", "graag", "heb",
+        "wil", "ik", "mijn", "is"
+    }
+
+    query_words = [
+        word for word in normalize_text(q).split()
+        if word not in stopwords
+    ]
+
     ranked = []
+
     for p in PRODUCTS:
         score, reasons = score_product(p, criteria)
+
+        # Zoek in productnaam, merk en omschrijving
+        searchable_text = normalize_text(
+            p.get("name", "") + " " +
+            p.get("brand", "") + " " +
+            p.get("description", "")
+        )
+
+        product_words = searchable_text.split()
+
+        # Hoeveel zoekwoorden komen overeen?
+        matches = sum(
+            1 for word in query_words
+            if word in product_words
+        )
+
+        if query_words:
+            match_percentage = matches / len(query_words)
+
+            # Productnaam direct naar boven halen
+            if match_percentage >= 0.5:
+                score += 500
+                reasons.append("productnaam komt overeen")
+
         ranked.append((score, p, reasons))
+
     ranked.sort(key=lambda x: x[0], reverse=True)
+
     return criteria, ranked
 
 if "messages" not in st.session_state:
