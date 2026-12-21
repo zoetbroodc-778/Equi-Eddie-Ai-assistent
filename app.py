@@ -59,7 +59,7 @@ def parse_query(q):
         if any(term in s for term in terms):
             result["color"] = normalized
             break
-    m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:gram|gr|g)\b", s)
+    m = re.search(r"\b(0|[1-9]\d{1,3})\s*(?:grams?|gr|g)\b", s)
     if m:
         result["weight"] = int(m.group(1))
     # Herken budgetten in gewone zoektaal, zoals "onder de 100 euro",
